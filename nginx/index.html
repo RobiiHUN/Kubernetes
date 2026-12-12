@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>F9ILEX – Kubernetes alkalmazás</title>
+  <style>
+    body {
+      margin: 0; padding: 48px 20px;
+      background: #edf2f7; color: #172033;
+      font-family: Arial, sans-serif;
+    }
+    main {
+      max-width: 760px; margin: auto; padding: 32px;
+      background: white; border-radius: 16px;
+      box-shadow: 0 8px 30px #17203312;
+    }
+    h1 { margin-top: 0; }
+    p { line-height: 1.6; color: #526078; }
+    button {
+      padding: 12px 18px; margin: 6px 6px 6px 0;
+      border: 0; border-radius: 8px;
+      background: #2459cc; color: white; cursor: pointer;
+    }
+    button:hover { background: #17439e; }
+    pre {
+      min-height: 140px; padding: 20px;
+      background: #101c30; color: #bce3ff;
+      border-radius: 10px; white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+  </style>
+</head>
+<body>
+<main>
+  <h1>F9ILEX – Frissített Kubernetes alkalmazás</h1>
+  <p>Üzenet lekérése, a válaszoló backend azonosítása és számítás indítása.</p>
+  <button onclick="callApi('/api/message')">Üzenet</button>
+  <button onclick="callApi('/api/info')">Backend adatai</button>
+  <button onclick="callApi('/api/compute?seconds=2')">2 másodperces számítás</button>
+  <pre id="result">Válassz egy műveletet.</pre>
+</main>
+<script>
+  async function callApi(path) {
+    const output = document.getElementById("result");
+    output.textContent = "Kérés folyamatban...";
+    try {
+      const response = await fetch(path);
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      output.textContent = JSON.stringify(await response.json(), null, 2);
+    } catch (error) {
+      output.textContent = "Hiba: " + error.message;
+    }
+  }
+</script>
+</body>
+</html>

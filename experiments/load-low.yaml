@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: load-generator-config
+  namespace: f9ilex
+data:
+  BACKEND_URL: "http://python-backend:5187"
+  REQUEST_INTERVAL: "15"
+  COMPUTE_DURATION: "1"
+  CONCURRENT_REQUESTS: "1"

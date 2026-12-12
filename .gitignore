@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+tools/
+*.tar
+*.tar.gz
+.env
+.kube/
+.docker/
+*secret*
+*token*
+*.pem
